@@ -33,4 +33,9 @@ export default defineNuxtConfig({
       ],
     },
   },
+  fonts: {
+  defaults: {
+    subsets: ['latin', 'latin-ext']
+  }
+}
 });
