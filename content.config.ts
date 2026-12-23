@@ -1,5 +1,6 @@
-// content.config.ts
 import { defineContentConfig, defineCollection } from '@nuxt/content'
+import { defineSitemapSchema } from '@nuxtjs/sitemap/content'
+import { z } from 'zod'
 
 export default defineContentConfig({
   collections: {
@@ -9,6 +10,9 @@ export default defineContentConfig({
         include: 'docs/**',
         prefix: '/docs',
       },
+      schema: z.object({
+        sitemap: defineSitemapSchema(),
+      }),
     }),
     snippets: defineCollection({
       type: 'page',

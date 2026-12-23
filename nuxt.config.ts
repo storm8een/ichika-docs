@@ -1,7 +1,8 @@
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
-  modules: ["@nuxt/content", "@nuxt/ui", "@pinia/nuxt"],
+  modules: ["@nuxtjs/sitemap", "@nuxt/content", "@nuxt/ui", "@pinia/nuxt"],
+  site: { url: "https://ichikajs.vercel.app" },
   content: {
     build: {
       markdown: {
@@ -34,8 +35,8 @@ export default defineNuxtConfig({
     },
   },
   fonts: {
-  defaults: {
-    subsets: ['latin', 'latin-ext']
-  }
-}
+    defaults: {
+      subsets: ["latin", "latin-ext"],
+    },
+  },
 });
