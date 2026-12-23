@@ -31,6 +31,10 @@ export default defineNuxtConfig({
           name: "description",
           content: "A class-based, explicitly-typed web framework for Bun.",
         },
+        {
+          name: "google-site-verification",
+          content: "HcJS9NVzovLcdyVw51Q2WuNdqpHhmE1UiBbyMiBRV6M",
+        },
       ],
     },
   },
