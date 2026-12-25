@@ -11,10 +11,24 @@ const themeStore = useThemeStore();
     <NuxtLink :to="'/'">
       <logo width="120" />
     </NuxtLink>
+
     <ul class="inline-flex gap-6 text-sm font-medium text-muted-foreground">
-      <li class="hover:text-primary cursor-pointer transition-colors">Docs</li>
-      <li class="hover:text-primary cursor-pointer transition-colors">Community</li>
-      <!-- <li class="hover:text-primary cursor-pointer transition-colors">More</li> -->
+      <li>
+        <NuxtLink
+          to="/docs"
+          class="hover:text-primary transition-colors"
+          :class="{ 'text-primary': $route.path.startsWith('/docs') }"
+          >Docs</NuxtLink
+        >
+      </li>
+      <li>
+        <NuxtLink
+          to="/community"
+          class="hover:text-primary transition-colors"
+          :class="{ 'text-primary': $route.path.startsWith('/community') }"
+          >Community</NuxtLink
+        >
+      </li>
     </ul>
 
     <div class="flex gap-2">
