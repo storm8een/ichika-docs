@@ -30,6 +30,6 @@ Ichika is also class-based (OOP), so new features and utilities should be classe
 
 ## Tests
 
-There's no test suite yet (see [issue #4](https://github.com/storm8een/ichika/issues/4)). For now, make sure your change builds and runs.
+There's no test suite yet (see [issue #4](https://github.com/storm8een/ichika/issues/14)). For now, make sure your change builds and runs.
 
 Thank you for helping Ichika bloom! 🌸
