@@ -3,6 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineNuxtConfig({
   modules: ["@nuxtjs/sitemap", "@nuxt/content", "@nuxt/ui", "@pinia/nuxt"],
   site: { url: "https://ichikajs.vercel.app" },
+  nitro: { prerender: { routes: ["/sitemap.xml"] } },
   content: {
     build: {
       markdown: {
