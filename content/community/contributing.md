@@ -5,11 +5,11 @@ Thanks for wanting to help! Ichika is a small project, so this guide is short. �
 ## 🌱 Before you start
 
 - Found a bug or have an idea? Open an issue first, especially for anything big, so we can agree on it before you spend time on it.
-- New here? Look for issues labeled `good first issue`.
+- New here? Look for [good first issues](https://github.com/storm8een/ichika/labels/good%20first%20issue).
 
 ## Setup
 
-1. Fork and clone the repo.
+1. Fork and clone [the repo](https://github.com/storm8een/ichika).
 2. Install dependencies: `bun install`
 3. Run the project example with: `bun run dev`
 
@@ -20,7 +20,7 @@ Thanks for wanting to help! Ichika is a small project, so this guide is short. �
 
 ## Commits
 
-We use conventional commits: `fix:`, `feat:`, `docs:`, `chore:`. Emojis in commit messages are welcome. 🌸.
+We use conventional commits: `fix:`, `feat:`, `docs:`, `chore:`. Emojis in commit messages are welcome. 🌸
 
 ## Code style
 
@@ -30,6 +30,6 @@ Ichika is also class-based (OOP), so new features and utilities should be classe
 
 ## Tests
 
-There's no test suite yet (see #4). For now, make sure your change builds and runs.
+There's no test suite yet (see [issue #4](https://github.com/storm8een/ichika/issues/4)). For now, make sure your change builds and runs.
 
 Thank you for helping Ichika bloom! 🌸
