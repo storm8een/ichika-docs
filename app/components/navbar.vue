@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { useThemeStore } from "#imports";
 
+const menuOpen = ref(false);
+
+const links = [
+  { label: "Docs", href: "#docs" },
+  { label: "Community", href: "#community" },
+];
+
 const themeStore = useThemeStore();
 </script>
 
@@ -12,7 +19,9 @@ const themeStore = useThemeStore();
       <logo width="120" />
     </NuxtLink>
 
-    <ul class="inline-flex gap-6 text-sm font-medium text-muted-foreground">
+    <ul
+      class="hidden md:inline-flex gap-6 text-sm font-medium text-muted-foreground"
+    >
       <li>
         <NuxtLink
           to="/docs"
@@ -49,6 +58,32 @@ const themeStore = useThemeStore();
           size="22"
           class="cursor-pointer text-muted-foreground hover:text-primary transition-colors"
         />
+      </a>
+    </div>
+
+    <div class="flex items-center gap-2 md:hidden">
+      <UColorModeButton />
+      <button
+        class="grid size-10 place-items-center rounded-full bg-card text-ink shadow-sm"
+        aria-label="Toggle menu"
+        @click="menuOpen = !menuOpen"
+      >
+        {{ menuOpen ? "✕" : "☰" }}
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div
+      v-if="menuOpen"
+      class="absolute inset-x-6 top-full flex flex-col gap-4 rounded-2xl bg-card p-6 text-ink shadow-lg md:hidden"
+    >
+      <a
+        v-for="link in links"
+        :key="link.href"
+        :href="link.href"
+        @click="menuOpen = false"
+      >
+        {{ link.label }}
       </a>
     </div>
   </nav>
