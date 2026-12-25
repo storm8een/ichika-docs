@@ -1,30 +1,12 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
-import { useRoute } from 'vue-router';
+const { section, items } = useSidebar();
 
-type SidebarSection = {
-  title: string;
-  children: { label: string; path: string }[];
+// groups start open, so only track the ones you close
+const closed = ref<Record<string, boolean>>({});
+
+const toggle = (path: string): void => {
+  closed.value[path] = !closed.value[path];
 };
-
-const sections: SidebarSection[] = [
-  {
-    title: "Getting Started",
-    children: [
-      { label: "Introduction",     path: "/docs/getting-started/introduction" },
-      { label: "Installation",     path: "/docs/getting-started/installation" },
-      { label: "Your First API",   path: "/docs/getting-started/first-api" },
-      { label: "Project Structure",path: "/docs/getting-started/project-structure" },
-    ],
-  },
-];
-
-
-const openSections = ref<Record<number, boolean>>({ 0: true, 1: true });
-
-function toggle(index: number): void {
-  openSections.value[index] = !openSections.value[index];
-}
 
 // Mobile drawer state — owned by the docs layout via v-model:open
 const open = defineModel<boolean>("open", { default: false });
@@ -46,7 +28,9 @@ watch(
   >
     <!-- Drawer header, mobile only -->
     <div class="mb-4 flex items-center justify-between lg:hidden">
-      <span class="px-3 text-sm font-semibold text-foreground">Documentation</span>
+      <span class="px-3 text-sm font-semibold text-foreground capitalize">{{
+        section
+      }}</span>
       <button
         class="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
         aria-label="Close navigation"
@@ -58,36 +42,47 @@ watch(
 
     <nav>
       <ul class="flex flex-col gap-1">
-        <li v-for="(section, index) in sections" :key="section.title">
-          <!-- Section header -->
-          <button
-            @click="toggle(index)"
-            class="flex items-center justify-between w-full px-3 py-2 text-sm font-medium text-foreground rounded-md hover:bg-accent transition-colors"
-          >
-            {{ section.title }}
-            <Icon
-              name="lucide:chevron-right"
-              size="16"
-              class="transition-transform duration-200 text-muted-foreground"
-              :class="{ 'rotate-90': openSections[index] }"
-            />
-          </button>
+        <li v-for="item in items" :key="item.path">
+          <!-- folder: collapsible group -->
+          <template v-if="item.children?.length">
+            <button
+              class="flex w-full items-center justify-between rounded-md px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+              @click="toggle(item.path)"
+            >
+              {{ item.title }}
+              <Icon
+                name="lucide:chevron-right"
+                size="16"
+                class="text-muted-foreground transition-transform duration-200"
+                :class="{ 'rotate-90': !closed[item.path] }"
+              />
+            </button>
 
-          <!-- Children -->
-          <ul
-            v-show="openSections[index]"
-            class="ml-3 mt-1 flex flex-col gap-0.5 border-l border-border pl-3"
+            <ul
+              v-show="!closed[item.path]"
+              class="ml-3 mt-1 flex flex-col gap-0.5 border-l border-border pl-3"
+            >
+              <li v-for="child in item.children" :key="child.path">
+                <NuxtLink
+                  :to="child.path"
+                  class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
+                  active-class="text-primary bg-accent font-medium"
+                >
+                  {{ child.title }}
+                </NuxtLink>
+              </li>
+            </ul>
+          </template>
+
+          <!-- single page: plain link -->
+          <NuxtLink
+            v-else
+            :to="item.path"
+            class="block rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
+            active-class="text-primary bg-accent font-medium"
           >
-            <li v-for="child in section.children" :key="child.path">
-              <NuxtLink
-                :to="child.path"
-                class="block px-3 py-1.5 text-sm text-muted-foreground rounded-md hover:text-primary hover:bg-accent transition-colors"
-                active-class="text-primary bg-accent font-medium"
-              >
-                {{ child.label }}
-              </NuxtLink>
-            </li>
-          </ul>
+            {{ item.title }}
+          </NuxtLink>
         </li>
       </ul>
     </nav>
