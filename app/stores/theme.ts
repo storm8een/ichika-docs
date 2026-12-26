@@ -1,4 +1,4 @@
-import { defineStore } from "pinia";
+import { defineStore, skipHydrate } from "pinia";
 import { ref, watch } from "vue";
 
 export const useThemeStore = defineStore("theme", () => {
@@ -19,5 +19,5 @@ export const useThemeStore = defineStore("theme", () => {
     { immediate: true },
   );
 
-  return { dark, toggleTheme };
+  return { dark: skipHydrate(dark), toggleTheme };
 });

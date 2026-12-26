@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'docs' })
 
-const { data: docs } = await useAsyncData(() => queryCollection("docs").all());
+const { data: docs } = await useAsyncData(() => queryCollection("docs").order("stem", "ASC").all());
 </script>
 
 <template>
