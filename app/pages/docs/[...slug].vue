@@ -10,7 +10,7 @@ const { data: doc } = await useAsyncData(`doc-${path}`, () =>
 );
 
 if (!doc.value) {
-  throw createError({ statusCode: 404, statusMessage: "Page not found" });
+  throw createError({ statusCode: 404, statusMessage: "Page not found", fatal: true });
 }
 
 useSeoMeta({
