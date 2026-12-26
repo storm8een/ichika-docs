@@ -2,6 +2,11 @@
 definePageMeta({ layout: 'docs' })
 
 const { data: docs } = await useAsyncData(() => queryCollection("docs").order("stem", "ASC").all());
+
+useSeoMeta({
+  title: "Docs",
+  description: "Guides for installing Ichika and building your first API."
+})
 </script>
 
 <template>

@@ -2,6 +2,11 @@
 definePageMeta({ layout: 'docs' })
 
 const { data: docs } = await useAsyncData(() => queryCollection("community").all());
+
+useSeoMeta({
+  title: "Community",
+  description: "How to contribute to Ichika: open issues, send pull requests and help improve the docs."
+})
 </script>
 
 <template>
