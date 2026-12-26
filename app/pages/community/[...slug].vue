@@ -8,6 +8,15 @@ const path = Array.isArray(slug) ? slug.join('/') : slug;
 const { data: doc } = await useAsyncData(`community-${path}`, () =>
   queryCollection('community').path(`/community/${path}`).first(),
 );
+
+if (!doc.value) {
+  throw createError({ statusCode: 404, statusMessage: "Page not found" });
+}
+
+useSeoMeta({
+  title: () => doc.value?.title,
+  description: () => doc.value?.description,
+});
 </script>
 
 <template>
